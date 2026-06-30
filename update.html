@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Updating...</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+
+    /* ===== WINDOWS ===== */
+    #windows-screen {
+      display: none;
+      width: 100%; height: 100%;
+      background: #0078d4;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      position: relative;
+    }
+
+  
+    .win-logo span {
+      background: rgba(255,255,255,0.9);
+      display: block;
+      border-radius: 1px;
+    }
+
+    .win-spinner {
+      width: 44px; height: 44px;
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .win-spinner::before {
+      content: '';
+      position: absolute;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: #fff;
+      animation: winspin 1s linear infinite;
+    }
+
+    /* Dot ring spinner (like the screenshot) */
+    .dot-spinner {
+      width: 50px; height: 50px;
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .dot-spinner .dot {
+      position: absolute;
+      width: 5px; height: 5px;
+      background: #fff;
+      border-radius: 50%;
+      animation: dotfade 1.2s ease-in-out infinite;
+    }
+    .dot-spinner .dot:nth-child(1)  { top: 0; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+    .dot-spinner .dot:nth-child(2)  { top: 15%; right: 15%; animation-delay: 0.15s; }
+    .dot-spinner .dot:nth-child(3)  { top: 50%; right: 0; transform: translateY(-50%); animation-delay: 0.3s; }
+    .dot-spinner .dot:nth-child(4)  { bottom: 15%; right: 15%; animation-delay: 0.45s; }
+    .dot-spinner .dot:nth-child(5)  { bottom: 0; left: 50%; transform: translateX(-50%); animation-delay: 0.6s; }
+    .dot-spinner .dot:nth-child(6)  { bottom: 15%; left: 15%; animation-delay: 0.75s; }
+    .dot-spinner .dot:nth-child(7)  { top: 50%; left: 0; transform: translateY(-50%); animation-delay: 0.9s; }
+    .dot-spinner .dot:nth-child(8)  { top: 15%; left: 15%; animation-delay: 1.05s; }
+
+    @keyframes dotfade {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .win-percent {
+      font-size: 22px;
+      font-weight: 300;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .win-msg {
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+    .win-sub {
+      font-size: 20px;
+      font-weight: 300;
+      opacity: 0.65;
+      position: absolute;
+      bottom: 60px;
+    }
+    .win-restart-msg {
+      font-size: 13px;
+      opacity: 0.55;
+      position: absolute;
+      bottom: 36px;
+    }
+
+    /* ===== LINUX ===== */
+    #linux-screen {
+      display: none;
+      width: 100%; height: 100%;
+      background: #1a1a1a;
+      flex-direction: column;
+      font-family: 'Courier New', monospace;
+      color: #e0e0e0;
+      padding: 20px 30px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .linux-header {
+      color: #e95420;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .linux-logo {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .linux-subheader {
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+    }
+
+    #linux-log {
+      flex: 1;
+      overflow: hidden;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .log-line { animation: fadein 0.1s ease; }
+    .log-ok { color: #4ec94e; }
+    .log-info { color: #58a6ff; }
+    .log-warn { color: #f0a500; }
+    .log-pkg { color: #c7a0ff; }
+    .log-default { color: #ccc; }
+
+    .linux-progress-area {
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 10px;
+    }
+    .linux-bar-label { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .linux-bar-wrap { background: #333; height: 10px; border-radius: 2px; overflow: hidden; }
+    .linux-bar-fill { height: 100%; background: linear-gradient(90deg, #e95420, #f07040); transition: width 1s linear; }
+    .linux-pct { font-size: 12px; color: #e95420; text-align: right; margin-top: 2px; }
+
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== MAC ===== */
+    #mac-screen {
+      display: none;
+      width: 100%; height: 100%;
+      background: #000000 center center / cover no-repeat;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+      color: #fff;
+      position: relative;
+    }
+
+    .mac-apple {
+      width: 120px;
+      height: auto;
+      display: block;
+      margin-bottom: 50px;
+      object-fit: contain;
+    }
+
+    .mac-progress-wrap {
+      width: 220px;
+      height: 5px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .mac-progress-bar {
+      height: 100%;
+      background: #f5f5f7;
+      border-radius: 100px;
+      transition: width 1.5s ease;
+      width: 0%;
+    }
+
+    .mac-label {
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: -0.2px;
+    }
+    .mac-pct {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 8px;
+    }
+    .mac-sub {
+      position: absolute;
+      bottom: 50px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+    }
+
+    /* ===== FULLSCREEN BUTTON ===== */
+    #fullscreen-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s;
+      z-index: 9999;
+    }
+    #fullscreen-btn:hover { background: rgba(255,255,255,0.25); }
+
+    @keyframes winspin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<!-- WINDOWS SCREEN -->
+<div id="windows-screen">
+  <div class="win-logo">
+    <span></span><span></span>
+    <span></span><span></span>
+  </div>
+  <div class="dot-spinner">
+    <div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div>
+  </div>
+  <div class="win-percent" id="win-pct">Working on updates 0% complete.</div>
+  <div class="win-msg">Don't turn off your PC. This will take a while.</div>
+  <div class="win-sub">Your PC may restart several times.</div>
+</div>
+
+<!-- LINUX SCREEN -->
+<div id="linux-screen">
+  <img class="linux-logo" src="ubuntu.png" alt="Ubuntu logo">
+  <div class="linux-header">Ubuntu Package Manager</div>
+  <div class="linux-subheader">apt-get upgrade — System Update in Progress</div>
+  <div id="linux-log"></div>
+  <div class="linux-progress-area">
+    <div class="linux-bar-label">Overall progress</div>
+    <div class="linux-bar-wrap">
+      <div class="linux-bar-fill" id="linux-bar" style="width:0%"></div>
+    </div>
+    <div class="linux-pct" id="linux-pct">0%</div>
+  </div>
+</div>
+
+<!-- MAC SCREEN -->
+<div id="mac-screen">
+  <img class="mac-apple" src="mac.png" alt="Apple logo">
+  <div class="mac-progress-wrap">
+    <div class="mac-progress-bar" id="mac-bar"></div>
+  </div>
+  <div class="mac-pct" id="mac-pct">Estimating time remaining…</div>
+</div>
+
+<!-- FULLSCREEN BUTTON -->
+<button id="fullscreen-btn" type="button">⛶ </button>
+
+<script src="update.js"></script>
+</body>
+</html>
