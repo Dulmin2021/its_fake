@@ -1,7 +1,7 @@
 <div align="center">
   <img src="icons/icon128.png" alt="its_fake Logo" width="128" height="128">
   <h1>its_fake</h1>
-  <p><em>A powerful and lightweight Chrome browser extension.</em></p>
+  <p><em>A Fake screen Chrome browser extension.</em></p>
   
   [![License](https://img.shields.io/badge/License-MIT-blue.svg)](#license)
   [![Version](https://img.shields.io/badge/Version-1.0-green.svg)](#)
@@ -11,13 +11,13 @@
 
 ## 🚀 Overview
 
-**its_fake** is a custom Chrome browser extension designed to [Insert your extension's main purpose here]. It integrates seamlessly into your browser, featuring a clean popup interface and efficient background processing to enhance your daily workflow.
+**its_fake** is a browser extension prank tool that opens a fullscreen fake system update experience. From the popup, you can launch one of three themed update screens: Windows, Linux, or macOS.
 
 ## ✨ Key Features
 
 * ⚡ **Interactive Menu:** Access tools quickly via a clean `popup.html` interface.
 * 🔄 **Background Processing:** Efficient `background.js` scripts ensure the extension works silently without slowing down your browsing.
-* 🖥️ **Cross-Platform Assets:** Tailored visual assets (`mac.png`, `ubuntu.png`) for different OS environments.
+* 🖥️ **Cross-Platform Assets:** Tailored visual assets for different OS environments.
 * 🛠️ **Automated Updates:** Built-in `update.html` and `update.js` handlers keep your extension running smoothly.
 
 
@@ -31,7 +31,7 @@ Follow these instructions to download the project and load it into Google Chrome
 Open your terminal or command prompt and run the following command to clone the project to your local machine:
 
 ```bash
-git clone https://github.com/your-username/its_fake.git
+git clone https://github.com/Dulmin2021/its_fake.git
 ```
 
 # How to Load the Extension into Chrome
@@ -44,3 +44,13 @@ Follow these steps to load the extension manually in developer mode:
 4. Click the **Load unpacked** button in the top left.
 5. Select the `its_fake` folder that you just cloned.
 6. The extension will now appear in your browser!
+
+
+
+
+
+
+The extension is designed as a harmless prank or demo tool. From the popup, you choose an OS theme and the extension opens a new tab that displays the corresponding fake update screen.
+
+
+Fake OS Update Screen is a browser extension prank tool that opens a fullscreen fake system update experience. From the popup, you can launch one of three themed update screens: Windows, Linux, or macOS.
